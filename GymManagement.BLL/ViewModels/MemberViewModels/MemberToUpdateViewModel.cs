@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GymManagement.BLL.ViewModels.MemberViewModels
+{
+    public class MemberToUpdateViewModel
+    {
+        public string? Name { get; set; }
+        public string? Photo { get; set; }
+
+        [Required(ErrorMessage = "Email Is Required")]
+        [EmailAddress(ErrorMessage = "Invalid Email Format")]
+        public string Email { get; set; } = default!;
+
+        [Required(ErrorMessage = "Phone Number Is Required")]
+        [Phone(ErrorMessage = "Invalid Phone Number")]
+        [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Phone Number Must Be a Valid Egyptian Number")]
+        public string Phone { get; set; } = default!;
+
+
+        [Required(ErrorMessage = "Building Number Is Required")]
+        [Range(1, int.MaxValue, ErrorMessage = "Building Number Must Be Greater than 0")]
+        public int BuildingNumber { get; set; }
+
+        [Required(ErrorMessage = "City Is Required")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "City Must Be Between 2 and 100 Characters")]
+        [RegularExpression(@"^[A-Za-z\s]+$", ErrorMessage = "City Can Only Contain Letters Or Spaces")]
+        public string City { get; set; } = default!;
+
+        [Required(ErrorMessage = "Street Is Required")]
+        [StringLength(150, MinimumLength = 2, ErrorMessage = "Street Must Be Between 2 and 150 Characters")]
+        [RegularExpression(@"^[A-Za-z0-9\s]+$", ErrorMessage = "Street Can Only Contain Letters, Numbers and Spaces")]
+        public string Street { get; set; } = default!;
+    }
+}
